@@ -1,0 +1,472 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ─── Page ──────────────────────────────────────────────────────────── */
+/*
+ * The logo (passed in via the --bg-image custom property from the
+ * component's inline style) is used as the literal page background.
+ * It sits on its own blurred/darkened layer (::before) so the card
+ * never fights it for contrast, and so the logo doesn't need to be
+ * "designed" to work as a background — any image works.
+ */
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* backgroundImage is set directly via inline style on this element
+     from the component: a dark gradient layered over the logo, both
+     in one declaration. No CSS variables, no extra elements, no
+     pseudo-elements — this is the one and only thing controlling
+     what shows up behind the card. */
+  background-color: #07101f; /* fallback while the image loads / if it fails */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 24px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #ecdcdc;
+}
+
+/* ─── Two-column layout: intro copy + card ─────────────────────────── */
+.auth-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 72px;
+  width: 100%;
+  max-width: 1080px;
+}
+
+/* ─── Intro panel ───────────────────────────────────────────────────
+ * Sits directly on the page background (same glass world as the card,
+ * just without its own pane) so the two halves read as one composition
+ * rather than a block that was bolted on afterwards.
+ */
+.auth-intro {
+  flex: 1 1 480px;
+  max-width: 480px;
+}
+
+.auth-intro-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 14px;
+}
+
+.auth-intro h1 {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-size: 34px;
+  line-height: 1.18;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 22px;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.auth-intro-text {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 16px;
+}
+
+.auth-intro-text:last-of-type {
+  margin-bottom: 0;
+}
+
+.auth-intro-credit {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.auth-intro-credit strong {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 600;
+}
+
+/* ─── Glass card ────────────────────────────────────────────────────── */
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  flex: 0 0 400px;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(165deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  
+  /* FIXED: -webkit- prefix MUST come first so the minifier doesn't strip out the standard property! */
+  -webkit-backdrop-filter: blur(32px) saturate(180%) brightness(1.05);
+  backdrop-filter: blur(32px) saturate(180%) brightness(1.05);
+
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.10) inset,
+    0 30px 70px -10px rgba(0, 0, 0, 0.65),
+    0 10px 25px rgba(0, 0, 0, 0.35),
+    0 0 90px rgba(255, 255, 255, 0.07);
+
+  padding: 40px 32px;
+}
+
+/* Soft diagonal sheen, like light catching the surface of real glass. */
+.auth-card::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.35) 0%, transparent 32%),
+    linear-gradient(
+      115deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.18) 48%,
+      rgba(255, 255, 255, 0.05) 56%,
+      transparent 65%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hairline glow hugging the top edge, reinforcing the "pane of glass" read. */
+.auth-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  z-index: 0;
+}
+
+.auth-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fallback for browsers without backdrop-filter support */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .auth-card {
+    background: rgba(12, 22, 41, 0.92);
+  }
+}
+
+/* ─── Logo ──────────────────────────────────────────────────────────── */
+.auth-logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-logo img {
+  height: 90px;
+  width: 90px;
+  display: block;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 6px;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+/* ─── Header ────────────────────────────────────────────────────────── */
+.auth-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-header h2 {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.auth-header p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 6px 0 0;
+  font-weight: 400;
+}
+
+/* ─── Form ──────────────────────────────────────────────────────────── */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 6px;
+}
+
+.auth-field input {
+  width: 100%;
+  background: rgba(7, 16, 31, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-field input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.auth-field input:focus {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(7, 16, 31, 0.28);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+}
+
+/* ─── Submit button ─────────────────────────────────────────────────── */
+.auth-submit-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #07101f;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-top: 4px;
+  font-family: inherit;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.auth-submit-btn:hover {
+  background: #ffffff;
+}
+
+.auth-submit-btn:active {
+  background: #e4e4e4;
+  transform: scale(0.99);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.50;
+  cursor: not-allowed;
+}
+
+/* ─── Error & Success ───────────────────────────────────────────────── */
+.auth-error {
+  color: #fca5a5;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid rgba(220, 38, 38, 0.30);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 0;
+}
+
+.auth-success {
+  color: #d8f0d3;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ─── Footer ────────────────────────────────────────────────────────── */
+.auth-footer {
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 20px;
+}
+
+.auth-link {
+  color: #ffffff;
+  cursor: pointer;
+  margin-left: 5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  transition: text-decoration-color 0.15s ease;
+}
+
+.auth-link:hover {
+  text-decoration-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ─── Password toggle ───────────────────────────────────────────────── */
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  padding-right: 44px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.40);
+  transition: color 0.2s ease, transform 0.1s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.password-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.password-toggle-btn:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.password-toggle-btn:active {
+  color: #ffffff;
+  transform: scale(0.92);
+}
+
+/* ─── Role selection ────────────────────────────────────────────────── */
+.role-select-container {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.role-select-container h2 {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.role-select-container p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.60);
+  margin: 4px 0;
+}
+
+.role-select-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.role-btn {
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s ease;
+  background: rgba(255, 255, 255, 0.92);
+  border: none;
+  color: #07101f;
+}
+
+.role-btn:hover {
+  background: #ffffff;
+}
+
+.role-btn.secondary {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.role-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.role-back-btn {
+  margin-top: 24px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.role-back-btn:hover {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ─── Responsive: stack intro above card on narrow screens ─────────── */
+@media (max-width: 900px) {
+  .auth-layout {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .auth-intro {
+    max-width: 480px;
+    text-align: center;
+  }
+
+  .auth-intro-credit {
+    text-align: center;
+  }
+
+  .auth-card {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-intro h1 {
+    font-size: 26px;
+  }
+
+  .auth-intro-text {
+    font-size: 13.5px;
+  }
+}
